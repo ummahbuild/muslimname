@@ -47,10 +47,6 @@ function url(path) {
   return `${BASE}${p}`;
 }
 
-function today() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 function main() {
   const { nameSlugs, blogSlugs, mappingKeys } = loadData();
 
@@ -61,13 +57,14 @@ function main() {
     ...blogSlugs.map((s) => ({ loc: url(`/blogs/${s}`), priority: "0.8", changefreq: "monthly" })),
   ];
 
+  // No per-page content modification dates exist in the source data.
+  // Omit optional lastmod rather than presenting every build as a content update.
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today()}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
