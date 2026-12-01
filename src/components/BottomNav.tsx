@@ -1,24 +1,17 @@
 import { Link, useLocation } from "react-router-dom";
 import { Home, Play, Search, Sparkles, Scale, User } from "lucide-react";
 import { useProfile } from "@/hooks/useProfile";
-import {
-  prefetchDiscover,
-  prefetchNamesPage,
-  prefetchGenerator,
-  prefetchLegalGuide,
-  prefetchProfile,
-} from "@/lib/prefetch";
 import type { LucideIcon } from "lucide-react";
 
-type BottomNavItem = { to: string; label: string; icon: LucideIcon; prefetch?: () => void };
+type BottomNavItem = { to: string; label: string; icon: LucideIcon };
 
 const bottomNavItems: BottomNavItem[] = [
   { to: "/", label: "Home", icon: Home },
-  { to: "/discover", label: "Discover", icon: Play, prefetch: prefetchDiscover },
-  { to: "/names", label: "Browse", icon: Search, prefetch: prefetchNamesPage },
-  { to: "/generator", label: "Generator", icon: Sparkles, prefetch: prefetchGenerator },
-  { to: "/legal-guide", label: "Legal", icon: Scale, prefetch: prefetchLegalGuide },
-  { to: "/profile", label: "Profile", icon: User, prefetch: prefetchProfile },
+  { to: "/discover", label: "Discover", icon: Play },
+  { to: "/names", label: "Browse", icon: Search },
+  { to: "/generator", label: "Generator", icon: Sparkles },
+  { to: "/legal-guide", label: "Legal", icon: Scale },
+  { to: "/profile", label: "Profile", icon: User },
 ];
 
 function routeActive(pathname: string, to: string): boolean {
@@ -37,13 +30,12 @@ export default function BottomNav() {
       aria-label="Bottom navigation"
     >
       <div className="flex w-full items-stretch justify-between gap-0 px-0.5 pt-1">
-        {bottomNavItems.map(({ to, label, icon: Icon, prefetch }) => {
+        {bottomNavItems.map(({ to, label, icon: Icon }) => {
           const active = routeActive(location.pathname, to);
           return (
             <Link
               key={to}
               to={to}
-              onPointerEnter={() => prefetch?.()}
               className={[
                 "flex min-h-[3.25rem] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-t-lg px-0.5 py-1.5 transition-colors [-webkit-tap-highlight-color:transparent]",
                 "touch-manipulation outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
