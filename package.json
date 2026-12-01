@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prebuild": "npm run typecheck && npm test",
+    "generate-home-previews": "node scripts/generate-home-blog-previews.mjs",
+    "prebuild": "npm run generate-home-previews -- --check && npm run typecheck && npm test",
     "postbuild": "node scripts/check-card-renderer.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },

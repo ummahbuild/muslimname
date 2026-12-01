@@ -11,7 +11,7 @@ import { namesDatabase, getNameOfTheDay, getQuickNameSuggestions, getRandomName 
 import { useProfileContext } from "@/contexts/ProfileContext";
 import { RandomSettingsDropdown } from "@/components/RandomSettingsDropdown";
 import { getMultiNameMappingContext, getDidYouMeanSuggestions, getCombinedTypingSuggestions, getCanonicalMappingKey, totalMappings, getMappingAffiliation } from "@/data/nameMapping";
-import { blogPosts } from "@/data/blogs";
+import { homeBlogPreviews } from "@/data/homeBlogPreviews";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -19,7 +19,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCountry } from "@/hooks/useCountry";
 
 const featuredNames = namesDatabase.slice(0, 6);
-const featuredBlogs = blogPosts.slice(0, 3);
+const featuredBlogs = homeBlogPreviews;
 const nameOfTheDay = getNameOfTheDay();
 
 const exploreByVirtue = [

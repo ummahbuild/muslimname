@@ -7,11 +7,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import { ProfileProvider } from "@/contexts/ProfileContext";
 
-import Index from "./pages/Index";
 import Layout from "./components/Layout";
 import { PageErrorBoundary } from "./components/PageErrorBoundary";
 
-// Lazy-load non-critical routes
+// Load each page only for its route, including home.
+const Index = lazy(() => import("./pages/Index"));
 const NamesPage = lazy(() => import("./pages/NamesPage"));
 const NameDetail = lazy(() => import("./pages/NameDetail"));
 const GeneratorPage = lazy(() => import("./pages/GeneratorPage"));
@@ -64,7 +64,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
-            <Route path="/" element={<PageErrorBoundary><Index /></PageErrorBoundary>} />
+            <Route path="/" element={<PageWithFallback><Index /></PageWithFallback>} />
             <Route
               path="/names"
               element={
