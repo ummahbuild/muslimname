@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import BottomNav from "@/components/BottomNav";
-import { prefetchDiscover, prefetchNamesPage, prefetchGenerator, prefetchLegalGuide, prefetchProfile, prefetchNameDetail } from "@/lib/prefetch";
+import { prefetchNameDetail } from "@/lib/prefetch";
 import { useNavNameSearch } from "@/hooks/useNavNameSearch";
 import { Search, User, Shuffle, Star, Moon, Sun, Play, Sparkles, Scale } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -20,13 +20,12 @@ const navLinks: {
   to: string;
   label: string;
   shortLabel: string;
-  prefetch?: () => void;
   icon: LucideIcon;
 }[] = [
-  { to: "/discover", label: "Discover", shortLabel: "Discover", prefetch: prefetchDiscover, icon: Play },
-  { to: "/names", label: "Browse Names", shortLabel: "Browse", prefetch: prefetchNamesPage, icon: Search },
-  { to: "/generator", label: "Name Generator", shortLabel: "Generator", prefetch: prefetchGenerator, icon: Sparkles },
-  { to: "/legal-guide", label: "Legal Guide", shortLabel: "Legal", prefetch: prefetchLegalGuide, icon: Scale },
+  { to: "/discover", label: "Discover", shortLabel: "Discover", icon: Play },
+  { to: "/names", label: "Browse Names", shortLabel: "Browse", icon: Search },
+  { to: "/generator", label: "Name Generator", shortLabel: "Generator", icon: Sparkles },
+  { to: "/legal-guide", label: "Legal Guide", shortLabel: "Legal", icon: Scale },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -88,7 +87,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={link.to}
                   to={link.to}
-                  onMouseEnter={() => link.prefetch?.()}
                   title={link.label}
                   aria-label={link.label}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors min-h-9 px-1.5 sm:px-2 lg:px-2.5 py-2 ${
@@ -206,7 +204,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       </DropdownMenuItem>
                     ))}
                     <DropdownMenuItem asChild>
-                      <Link to="/profile" onClick={() => setDropdownOpen(false)} onMouseEnter={() => prefetchProfile()} className="text-primary font-medium cursor-pointer">
+                      <Link to="/profile" onClick={() => setDropdownOpen(false)} className="text-primary font-medium cursor-pointer">
                         View all {favoriteCount} favorites →
                       </Link>
                     </DropdownMenuItem>
