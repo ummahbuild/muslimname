@@ -1,10 +1,10 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import BottomNav from "@/components/BottomNav";
 import { prefetchDiscover, prefetchNamesPage, prefetchGenerator, prefetchLegalGuide, prefetchProfile, prefetchNameDetail } from "@/lib/prefetch";
-import { searchNames } from "@/data/names";
+import { useNavNameSearch } from "@/hooks/useNavNameSearch";
 import { Search, User, Shuffle, Star, Moon, Sun, Play, Sparkles, Scale } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useState, useCallback, useEffect, useMemo, useDeferredValue } from "react";
+import { useState, useCallback, useEffect, useDeferredValue } from "react";
 import { useProfile } from "@/hooks/useProfile";
 import {
   DropdownMenu,
@@ -35,11 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [navSearchQuery, setNavSearchQuery] = useState("");
   const [navSearchFocused, setNavSearchFocused] = useState(false);
   const deferredNavSearch = useDeferredValue(navSearchQuery);
-  const navResults = useMemo(() => {
-    const q = deferredNavSearch.trim().toLowerCase();
-    if (!q || q.length < 2) return [];
-    return searchNames(deferredNavSearch).slice(0, 8);
-  }, [deferredNavSearch]);
+  const { names: navResults, loading: navSearchLoading, unavailable: navSearchUnavailable } = useNavNameSearch(deferredNavSearch);
   const location = useLocation();
   const navigate = useNavigate();
   const { profile } = useProfile();
@@ -130,6 +126,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   {deferredNavSearch.trim().length < 2 ? (
                     <div className="px-3 py-4 text-sm text-muted-foreground">
                       Type 2+ characters to search
+                    </div>
+                  ) : navSearchLoading ? (
+                    <div className="px-3 py-4 text-sm text-muted-foreground" role="status">
+                      Loading names…
+                    </div>
+                  ) : navSearchUnavailable ? (
+                    <div className="px-3 py-4 text-sm text-muted-foreground" role="status">
+                      Search is temporarily unavailable. <Link to={`/names?q=${encodeURIComponent(deferredNavSearch)}`} className="text-primary underline">Browse all</Link>
                     </div>
                   ) : navResults.length === 0 ? (
                     <div className="px-3 py-4 text-sm text-muted-foreground">
