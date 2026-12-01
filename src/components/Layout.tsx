@@ -122,7 +122,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 />
               </div>
               {navSearchFocused && (
-                <div className="absolute left-0 top-full z-50 mt-1 min-w-[260px] max-w-[360px] rounded-lg border border-border bg-popover shadow-lg">
+                <div className="absolute right-0 top-full z-50 mt-1 min-w-[260px] max-w-[360px] rounded-lg border border-border bg-popover shadow-lg">
                   {deferredNavSearch.trim().length < 2 ? (
                     <div className="px-3 py-4 text-sm text-muted-foreground">
                       Type 2+ characters to search
@@ -146,10 +146,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           key={n.slug}
                           to={`/name/${n.slug}`}
                           onMouseEnter={() => prefetchNameDetail()}
-                          className="block px-3 py-2 text-sm hover:bg-muted first:rounded-t-md last:rounded-b-md"
+                          className="flex items-baseline gap-2 overflow-hidden px-3 py-2 text-sm hover:bg-muted first:rounded-t-md last:rounded-b-md"
                         >
-                          <span className="font-medium">{n.name}</span>
-                          {n.meaning && <span className="ml-2 text-muted-foreground truncate">— {n.meaning}</span>}
+                          <span className="max-w-full shrink-0 truncate font-medium">{n.name}</span>
+                          {n.meaning && <span className="min-w-0 truncate text-muted-foreground">— {n.meaning}</span>}
                         </Link>
                       ))}
                       <Link
